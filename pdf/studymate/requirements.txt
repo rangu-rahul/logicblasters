@@ -1,0 +1,5 @@
+# Add your requirements here, e.g.:
+# streamlit
+# faiss-cpu
+# transformers
+# pypdf
