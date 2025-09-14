@@ -54,4 +54,5 @@ if uploaded_files:
 
                 with st.expander("📌 Reference Context"):
                     for i, chunk in enumerate(top_chunks):
+                        
                         st.markdown(f"**Chunk {i+1}:**\n{chunk}")

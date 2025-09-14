@@ -1,12 +1,14 @@
-# PDF Text Extraction + Chunking
-import fitz  # PyMuPDF
+from pdf2image import convert_from_bytes
+import pytesseract
 
 def extract_text_from_pdf(pdf_file):
-    doc = fitz.open(stream=pdf_file.read(), filetype="pdf")
-    text = ""
-    for page in doc:
-        text += page.get_text()
-    return text
+    images = convert_from_bytes(pdf_file.read())
+    full_text = ""
+    for image in images:
+        text = pytesseract.image_to_string(image)
+        full_text += text + "\n"
+    return full_text
+
 
 def chunk_text(text, chunk_size=500, overlap=100):
     words = text.split()
